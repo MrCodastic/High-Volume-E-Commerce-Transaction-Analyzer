@@ -1,0 +1,11 @@
+services:
+  spark-dev:
+    image: jupyter/pyspark-notebook:x86_64-python-3.11
+    ports:
+      - "8888:8888" # Jupyter Lab Interface
+      - "4040:4040" # Spark UI (Monitoring)
+    environment:
+      - JUPYTER_TOKEN=easy  # Sets a simple password for login
+    volumes:
+      - ./:/home/jovyan/work # Maps your current folder to the container
+
